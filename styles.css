@@ -1642,17 +1642,17 @@ body.home-page header.site{top:0;width:100%;max-width:100%;border-radius:0;borde
 body.home-page header.site.scrolled{box-shadow:0 8px 26px rgba(11,49,84,.10)}
 .dark body.home-page header.site{background:color-mix(in srgb,var(--card) 94%,transparent);border-bottom-color:var(--border);box-shadow:0 6px 24px rgba(0,0,0,.35)}
 body.home-page header.site .nav{width:min(var(--container),94%);margin-inline:auto;padding:.5rem 0;min-height:68px}
-body.home-page .hp-nav-vol{background:var(--red);color:var(--on-cta);box-shadow:var(--sh-cta)}
-body.home-page .hp-nav-vol:hover{color:var(--on-cta);filter:brightness(1.08)}
+.nav-vol.hp-nav-vol{background:var(--red);color:var(--on-cta);box-shadow:var(--sh-cta)}
+.nav-vol.hp-nav-vol:hover{color:var(--on-cta);filter:brightness(1.08)}
 @media(prefers-reduced-motion:no-preference){
-  body.home-page .hp-nav-vol{animation:volPulseRed 2.4s ease-out infinite}
-  body.home-page .hp-nav-vol:hover{animation-play-state:paused}
+  .nav-vol.hp-nav-vol{animation:volPulseRed 2.4s ease-out infinite}
+  .nav-vol.hp-nav-vol:hover{animation-play-state:paused}
 }
-body.home-page .hp-nav-vol .nv-mob{display:none}
+.nav-vol.hp-nav-vol .nv-mob{display:none}
 @media(max-width:1100px){
   body.home-page header.site .nav{width:95%;min-height:60px;padding:.35rem 0}
-  body.home-page .hp-nav-vol .nv-desk{display:none}
-  body.home-page .hp-nav-vol .nv-mob{display:inline}
+  .nav-vol.hp-nav-vol .nv-desk{display:none}
+  .nav-vol.hp-nav-vol .nv-mob{display:inline}
 }
 
 /* 2. Hero with photo fading smoothly into white (or dark background) */
@@ -1809,8 +1809,45 @@ body.home-page .hp-testi-hint{width:100%;text-align:center;font-size:.8rem;font-
   body.home-page .hp-testi-ctrl{gap:.65rem}
 }
 
-/* 7. Blue footer */
+/* 7. Official brand logos & slogan band */
+.brand .mark .logo-dark{display:none}
+.dark .brand .mark .logo-light{display:none}
+.dark .brand .mark .logo-dark{display:block}
+.dark header.site .brand .mark,footer.site .f-brand .mark,.dark footer.site .f-brand .mark{background:none;border-radius:0;padding:0;box-shadow:none}
+body.home-page .hp-slogan-sec{background:linear-gradient(180deg,var(--bg-soft,#f6f9fc) 0%,#ffffff 100%);border-top:1px solid var(--border);text-align:center;padding:3.6rem 0}
+.dark body.home-page .hp-slogan-sec{background:linear-gradient(180deg,var(--surface,var(--card)) 0%,var(--background) 100%);border-top-color:var(--border)}
+body.home-page .hp-slogan-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.15rem}
+body.home-page .hp-slogan-art{display:block;width:min(420px,88%);height:auto;margin:0 auto}
+body.home-page .hp-slogan-art.slogan-dark{display:none}
+.dark body.home-page .hp-slogan-art.slogan-light{display:none}
+.dark body.home-page .hp-slogan-art.slogan-dark{display:block}
+body.home-page .hp-slogan-lead{margin:0;color:var(--muted-t);font-size:1.02rem;line-height:1.8;max-width:540px}
+.dark body.home-page .hp-slogan-lead{color:var(--muted-foreground)}
+body.home-page .hp-slogan-cta{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap;margin-top:.35rem}
+.dark body.home-page .hp-slogan-cta .btn-ghost{background:var(--card);border-color:var(--border);color:var(--foreground)}
+.dark body.home-page .hp-slogan-cta .btn-ghost:hover{border-color:var(--primary);color:var(--hero-accent)}
+@media(max-width:640px){
+  body.home-page .hp-slogan-sec{padding:2.8rem 0}
+  body.home-page .hp-slogan-art{width:min(320px,90%)}
+}
+
+/* Mobile & tablet drawer QA fixes */
+@media(max-width:1100px){
+  .m-menu{visibility:hidden;transition:visibility 0s .36s}
+  .m-menu.open{visibility:visible;transition-delay:0s}
+  .m-menu .panel{box-sizing:border-box;width:min(320px,86vw);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1.25rem 1.25rem calc(1.6rem + env(safe-area-inset-bottom))}
+  .m-menu .panel a,.m-menu .panel .m-globe-link{flex:none}
+  .m-menu .panel .btn{margin-top:.65rem}
+  .m-menu .panel .btn+.btn{margin-top:.45rem}
+  .dark .m-menu .panel .x{background:var(--card);border-color:var(--border);color:var(--foreground)}
+  .dark .m-menu .panel .x svg{stroke:var(--foreground)}
+  .dark .m-menu .panel a{color:var(--foreground)}
+  .dark .m-menu .panel a:hover,.dark .m-menu .panel a.active{background:var(--secondary);color:var(--hero-accent)}
+}
+
+/* 8. Blue footer */
 body.home-page footer.site{background:var(--blue-d)}
 @media(prefers-reduced-motion:reduce){
   body.home-page .hp-nav-vol,body.home-page .hp-conv-th img,body.home-page .hp-stat,body.home-page .hp-conv,body.home-page .hp-role,body.home-page .hp-testi,body.home-page .hp-testi-reel{animation:none!important;transition:none!important}
 }
+

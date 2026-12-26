@@ -7,14 +7,33 @@ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var hdr=document.querySelector('header.site');
 if(hdr){var onS=function(){hdr.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onS,{passive:true});onS();}
 
-/* mobile menu */
+/* mobile menu & header dropdown */
 var mm=document.querySelector('.m-menu');
 function mmOpen(o){if(!mm)return;mm.classList.toggle('open',o);mm.setAttribute('aria-hidden',o?'false':'true');document.body.style.overflow=o?'hidden':'';document.body.classList.toggle('menu-open',o);var bb=document.querySelector('.burger');if(bb){bb.setAttribute('aria-expanded',o?'true':'false');if(!o&&document.activeElement&&mm.contains(document.activeElement))bb.focus();}if(o){var f=mm.querySelector('.x');if(f)f.focus();}}
+function closeNavMore(returnFocus){
+  document.querySelectorAll('.nav-more.open').forEach(function(wrap){
+    wrap.classList.remove('open');
+    var btn=wrap.querySelector('.nav-more-btn');
+    if(btn){btn.setAttribute('aria-expanded','false');if(returnFocus)btn.focus();}
+  });
+}
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-menu]');if(b){mmOpen(b.getAttribute('data-menu')==='open');}
   if(mm&&mm.classList.contains('open')&&(e.target.classList.contains('scrim')||e.target.closest('.panel a')))mmOpen(false);
+  var mb=e.target.closest('.nav-more-btn');
+  if(mb){
+    var wrap=mb.closest('.nav-more'),willOpen=!wrap.classList.contains('open');
+    closeNavMore(false);
+    if(willOpen){wrap.classList.add('open');mb.setAttribute('aria-expanded','true');}
+    return;
+  }
+  var mi=e.target.closest('.nav-more-menu a, .nav-more-menu button');
+  if(mi)closeNavMore(false);
+  else if(!e.target.closest('.nav-more'))closeNavMore(false);
+  var gb=e.target.closest('[data-open-globe]');
+  if(gb){closeNavMore(false);mmOpen(false);if(typeof window.openGlobe==='function')window.openGlobe();}
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){mmOpen(false);lbClose();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){mmOpen(false);lbClose();closeNavMore(true);}});
 
 /* floating volunteer button: shows after the hero, hides near the footer or when the menu is open */
 var fab=document.querySelector('.fab'),ftr=document.querySelector('footer.site');
@@ -175,7 +194,7 @@ document.addEventListener('submit',function(e){
   }
   var nav=document.querySelector('.nav');
   if(nav){
-    var cta=nav.querySelector('.btn-vol');
+    var cta=nav.querySelector('.nav-vol, .btn-vol');
     var t=makeToggle();
     if(cta&&cta.parentNode===nav){nav.insertBefore(t,cta)}else{nav.appendChild(t)}
   }

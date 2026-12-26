@@ -78,17 +78,26 @@
       if (a) { el.textContent = ''; el.appendChild(a); }
     });
     if (social) {
-      var fb = social.querySelector('a');
-      if (fb && okUrl(S.facebook || '')) fb.href = S.facebook;
-      var soon = social.querySelectorAll('.soon'), keys = ['instagram', 'youtube', 'tiktok'];
-      keys.forEach(function (k, i) {
-        var el = soon[i];
-        if (!el || !okUrl(S[k] || '')) return;
-        var a = document.createElement('a');
-        a.href = S[k]; a.target = '_blank'; a.rel = 'noopener';
-        a.setAttribute('aria-label', el.getAttribute('aria-label').replace(' (قريبًا)', ''));
-        while (el.firstChild) a.appendChild(el.firstChild);
-        el.parentNode.replaceChild(a, el);
+      var map = [
+        ['facebook', 'فيسبوك'],
+        ['instagram', 'إنستجرام'],
+        ['linkedin', 'لينكدإن'],
+        ['tiktok', 'تيك توك']
+      ];
+      map.forEach(function (pair) {
+        var key = pair[0], label = pair[1], urlVal = S[key] || '';
+        if (!okUrl(urlVal)) return;
+        var el = social.querySelector('[aria-label*="' + label + '"]');
+        if (!el) return;
+        if (el.tagName === 'A') {
+          el.href = urlVal;
+        } else {
+          var a = document.createElement('a');
+          a.href = urlVal; a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('aria-label', el.getAttribute('aria-label').replace(' (قريبًا)', ''));
+          while (el.firstChild) a.appendChild(el.firstChild);
+          el.parentNode.replaceChild(a, el);
+        }
       });
     }
   }).catch(function () { clearTimeout(to); });

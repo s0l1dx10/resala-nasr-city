@@ -21,8 +21,8 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
-<link rel="stylesheet" href="styles.css?v=67">
-  <link rel="stylesheet" href="globe.css?v=3">
+<link rel="stylesheet" href="styles.css?v=68">
+<link rel="stylesheet" href="globe.css?v=3">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -36,58 +36,144 @@
 }
 </script>
 </head>
-<body>
+<body class="home-page">
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
+
+<!-- 1. هيدر أبيض -->
 <header class="site">
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="قوافل طبية رسالة – فرع مدينة نصر">
       <span class="mark"><img src="logo-160.png?v=39" srcset="logo-160.png?v=39 1x, logo-320.png?v=39 2x" width="75" height="66" alt="شعار قوافل طبية رسالة – مدينة نصر"></span>
       <span class="bt"><b>قوافل طبية رسالة</b><span>فرع مدينة نصر</span></span>
     </a>
-    <nav class="links" aria-label="التنقل الرئيسي"><a href="index.html" class="active">الرئيسية</a><a href="convoys.html">قوافلنا</a><a href="volunteer.html">تطوّع معنا</a><a href="committees.html">دليل اللجان</a><a href="donate.html">تواصل معنا</a><a href="partners.html">شراكات</a><a href="impact.html">أرقامنا</a><a href="news.html">أخبارنا</a><a href="about.html">عن الفرع</a></nav>
-    <a class="btn btn-blue btn-sm btn-vol" href="volunteer.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg> تطوّع معنا</a>
+    <nav class="links" aria-label="التنقل الرئيسي">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="convoys.html">قوافلنا</a>
+      <a href="news.html">أخبارنا</a>
+      <a href="impact.html">أرقامنا</a>
+      <div class="nav-more">
+        <button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="menu">المزيد <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-more-menu" role="menu">
+          <a href="committees.html" role="menuitem">دليل اللجان</a>
+          <a href="partners.html" role="menuitem">شراكات</a>
+          <a href="about.html" role="menuitem">عن الفرع</a>
+          <a href="donate.html" role="menuitem">تواصل معنا</a>
+          <button type="button" role="menuitem" data-open-globe>الأماكن اللي وصلنالها</button>
+        </div>
+      </div>
+    </nav>
+    <a class="nav-vol hp-nav-vol" href="volunteer.html" data-vol-direct><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span class="nv-desk">انضم كمتطوع</span><span class="nv-mob">تطوع معنا</span></a>
     <button class="burger" data-menu="open" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
+
 <div class="m-menu" aria-hidden="true">
   <div class="scrim"></div>
   <div class="panel">
     <button class="x" data-menu="close" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <a href="index.html" class="active">الرئيسية</a><a href="convoys.html">قوافلنا</a><a href="volunteer.html">تطوّع معنا</a><a href="committees.html">دليل اللجان</a><a href="donate.html">تواصل معنا</a><a href="partners.html">شراكات</a><a href="impact.html">أرقامنا</a><a href="news.html">أخبارنا</a><a href="about.html">عن الفرع</a><a href="gallery.html">معرض الصور</a>
-    <a class="btn btn-blue" href="volunteer.html">تطوّع معنا</a>
+    <a href="index.html" class="active">الرئيسية</a><a href="convoys.html">قوافلنا</a><a href="volunteer.html" data-vol-direct>تطوع معنا</a><a href="committees.html">دليل اللجان</a><a href="donate.html">تواصل معنا</a><a href="partners.html">شراكات</a><a href="impact.html">أرقامنا</a><a href="news.html">أخبارنا</a><a href="about.html">عن الفرع</a><a href="gallery.html">معرض الصور</a><button type="button" class="m-globe-link" data-open-globe>الأماكن اللي وصلنالها</button>
+    <a class="btn btn-red vol-pulse" href="volunteer.html" data-vol-direct>انضم كمتطوع الآن</a>
     <a class="btn btn-ghost" href="donate.html">تواصل للتبرع</a>
   </div>
 </div>
+
 <main id="main"><script>
 (function(){var h=location.hash;if(h&&h.indexOf('#/')===0){var p=h.slice(2).split('?')[0]||'index';location.replace(p+'.html');}})();
-</script><section class="fsl" id="fslider" hidden aria-label="أخبار مميزة">
-  <div class="fsl-track"></div>
-  <button class="fsl-btn fsl-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button class="fsl-btn fsl-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <div class="fsl-dots" role="tablist"></div>
-</section><section class="news-band" aria-label="أحدث الأخبار">
-  <div class="container">
-    <div class="nb-head rv"><div><span class="kick">أحدث الأخبار</span><h2>آخر قوافلنا وفعالياتنا</h2></div><a class="s-link" href="news.html">عرض كل الأخبار <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
-    <div class="news-g" id="latest-news"></div>
+</script>
+
+<!-- 2. واجهة -->
+<section class="hp-hero" aria-label="واجهة الموقع">
+  <div class="hp-hero-bg" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="hero-team-480.webp 480w, hero-team-768.webp 768w, hero-team-1280.webp 1280w, hero-team-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 58vw">
+      <img src="hero-team-1280.jpg" srcset="hero-team-480.jpg 480w, hero-team-768.jpg 768w, hero-team-1280.jpg 1280w, hero-team-1920.jpg 1920w" sizes="(max-width: 960px) 100vw, 58vw" width="1280" height="853" alt="فريق متطوعي قوافل طبية رسالة – فرع مدينة نصر" decoding="async" fetchpriority="high">
+    </picture>
   </div>
-</section><section>
-  <div class="container">
-    <div class="s-head center rv"><div><span class="kick">نبذة عن الفرع</span><h2>نشاط القوافل الطبية بجمعية رسالة – فرع مدينة نصر</h2><p>منظومة شبابية تطوعية تهدف إلى توصيل الرعاية الطبية والتوعية الصحية للناس عبر القوافل والمشروعات المنظمة، وتوثّق كل قافلة بالصور والأرقام.</p></div></div>
-    <div class="svc-g"><div class="svc rv d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h5l3 3v3h-8"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><h3>قوافل منظمة</h3><p>قوافل طبية بتخصصات متعددة تصل إلى الأحياء والمحافظات بترتيب واضح للفرق.</p></div><div class="svc rv d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg></span><h3>كامبات ممتدة</h3><p>كامبات طبية تمتد أيامًا بكشف وتحاليل وأنشطة توعية ومتابعة مكثفة للحالات.</p></div><div class="svc rv d3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M9 7l1.4-2.6h3.2L15 7"/></svg></span><h3>توثيق كامل</h3><p>كل قافلة لها تصميم إحصائيات منشور وأرشيف صور يحفظ الحكاية والأثر.</p></div></div>
-    <div style="text-align:center;margin-top:1.8rem"><a class="btn btn-ghost" href="about.html">اعرف المزيد عن الفرع</a></div>
-  </div>
-</section><section>
-  <div class="container">
-    <div class="join rv">
-      <h2>مكانك معنا محجوز في القافلة القادمة</h2>
-      <p>سواء بوقتك كمتطوع، أو بمساعدتك وتبرعك — إيد في إيد ننقذ مريض.</p>
-      <div class="cta">
-        <a class="btn btn-red" href="volunteer.html">انضم كمتطوع</a>
-        <a class="btn btn-ghost-w" href="donate.html">للمساعدة أو التبرع تواصل</a>
+  <div class="container hp-hero-in">
+    <div class="hp-hero-copy">
+      <span class="hp-kicker">قوافل طبية رسالة – فرع مدينة نصر</span>
+      <h1>نصنع فرقًا صحيًا في كل قرية.. بأيادي متطوعي مدينة نصر</h1>
+      <p class="lead">منظومة شبابية تطوعية تهدف إلى توصيل الرعاية الطبية والتوعية الصحية للناس عبر قوافل وكامبات منظمة وموثّقة بالصور والأرقام.</p>
+      <div class="hp-hero-cta">
+        <a class="btn btn-red vol-pulse" href="volunteer.html" data-vol-direct>انضم كمتطوع الآن</a>
+        <a class="btn btn-ghost hp-btn-sec" href="convoys.html">استكشف قوافلنا</a>
       </div>
     </div>
   </div>
-</section></main><footer class="site">
+</section>
+
+<!-- 3. 3 كروت أرقام راكبة على أسفل الواجهة -->
+<section class="hp-stats" aria-label="إحصائيات الأثر">
+  <div class="container">
+    <div class="hp-stats-g">
+      <div class="hp-stat rv d1">
+        <span class="hp-st-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h5l3 3v3h-8"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+        </span>
+        <div class="hp-st-txt">
+          <div class="num"><span data-count="17">17</span></div>
+          <div class="lbl">قافلة وكامب موثق</div>
+        </div>
+      </div>
+      <div class="hp-stat hp-stat-red rv d2">
+        <span class="hp-st-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <div class="hp-st-txt">
+          <div class="num"><bdi dir="ltr">+<span data-count="48954">48,954</span></bdi></div>
+          <div class="lbl">مستفيد في القوافل</div>
+        </div>
+      </div>
+      <div class="hp-stat rv d3">
+        <span class="hp-st-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg>
+        </span>
+        <div class="hp-st-txt">
+          <div class="num"><bdi dir="ltr">+<span data-count="56879">56,879</span></bdi></div>
+          <div class="lbl">استفادة في الكامبات</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. أحدث قوافلنا الطبية -->
+<section class="hp-sec" aria-label="أحدث قوافلنا الطبية">
+  <div class="container">
+    <div class="s-head split rv">
+      <div>
+        <span class="kick">أحدث قوافلنا</span>
+        <h2>أحدث قوافلنا الطبية</h2>
+        <p>تغطيات وأرقام أحدث 3 قوافل منشورة في أرشيف أخبار الفرع.</p>
+      </div>
+      <a class="s-link" href="news.html">عرض كل الأخبار <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+    </div>
+    <div class="hp-conv-g" id="latest-news"><p class="cv-empty">جارٍ تحميل أحدث القوافل…</p></div>
+  </div>
+</section>
+
+<!-- 5. لست بحاجة لأن تكون طبيبًا لتشاركنا العطاء -->
+<section class="hp-sec hp-sec-soft" aria-label="لست بحاجة لأن تكون طبيبًا لتشاركنا العطاء">
+  <div class="container">
+    <div class="s-head center rv">
+      <div>
+        <span class="kick">لكل واحد دور</span>
+        <h2>لست بحاجة لأن تكون طبيبًا لتشاركنا العطاء</h2>
+        <p>نجاح كل قافلة يعتمد على فرق متعددة — اختَر اللجنة المناسبة لك وتعرّف على دورها.</p>
+      </div>
+    </div>
+    <div class="hp-roles-g" id="hm-roles-grid">
+      <a class="hp-role" href="committees.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5l-4.8 9.4A2.4 2.4 0 0 0 7.3 21h9.4a2.4 2.4 0 0 0 2.1-3.6L14 8V3"/></svg></span><h3>المعمل</h3><p>جارٍ تحميل الوصف من دليل اللجان…</p><span class="hp-role-go">افتح اللجنة ←</span></a>
+      <a class="hp-role" href="committees.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.9-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M16 11h5M18.5 8.5v5"/></svg></span><h3>الاستقبال</h3><p>جارٍ تحميل الوصف من دليل اللجان…</p><span class="hp-role-go">افتح اللجنة ←</span></a>
+      <a class="hp-role" href="committees.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h4"/></svg></span><h3>التنظيم</h3><p>جارٍ تحميل الوصف من دليل اللجان…</p><span class="hp-role-go">افتح اللجنة ←</span></a>
+      <a class="hp-role" href="committees.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="m9.5 9.5 5 5"/></svg></span><h3>الصيدلية</h3><p>جارٍ تحميل الوصف من دليل اللجان…</p><span class="hp-role-go">افتح اللجنة ←</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 6. فوتر أزرق -->
+<footer class="site">
   <div class="container f-g">
     <div class="f-brand">
       <span class="mark"><img src="logo-160.png?v=39" srcset="logo-160.png?v=39 1x, logo-320.png?v=39 2x" width="84" height="74" alt="شعار قوافل طبية رسالة – مدينة نصر" loading="lazy" decoding="async"></span>
@@ -103,8 +189,8 @@
     <div>
       <p class="f-title">روابط سريعة</p>
       <ul>
-        <li><a href="convoys.html">قوافلنا القادمة</a></li>
-        <li><a href="volunteer.html">تطوّع معنا</a><a href="committees.html">دليل اللجان</a></li>
+        <li><a href="convoys.html">قوافلنا</a></li>
+        <li><a href="volunteer.html" data-vol-direct>تطوع معنا</a><a href="committees.html">دليل اللجان</a></li>
         <li><a href="donate.html">تواصل معنا</a></li>
         <li><a href="partners.html">شراكات</a></li>
         <li><a href="impact.html">أرقامنا</a></li>
@@ -141,12 +227,12 @@
     <div class="lb-cap"><span></span><b>من أرشيف القوافل</b></div>
   </div>
 </div>
-<div class="fabx"><a class="fx-b" href="donate.html" aria-label="تواصل معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span>تواصل</span></a><a class="fx-r" href="volunteer.html" aria-label="تطوع معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span>تطوّع معنا</span></a></div>
+<div class="fabx"><a class="fx-b" href="donate.html" aria-label="تواصل معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span>تواصل</span></a><a class="fx-r" href="volunteer.html" data-vol-direct aria-label="تطوع معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span>تطوع معنا</span></a></div>
 <script src="main.js?v=48" defer></script>
-  <script src="places.js?v=1" defer></script>
-  <script src="globe.js?v=9" defer></script>
-<script src="sheet-convoys.js?v=51" defer></script>
+<script src="places.js?v=1" defer></script>
+<script src="globe.js?v=9" defer></script>
 <script src="sheet-settings.js?v=2" defer></script>
-<script src="home-news.js?v=2" defer></script>
+<script src="sheet-committees.js?v=44" defer></script>
+<script src="home-news.js?v=4" defer></script>
 </body>
 </html>

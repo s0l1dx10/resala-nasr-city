@@ -70,6 +70,8 @@
       var g = el('div', 'cmt-g');
       byCat[cat].forEach(function (r, i) {
         var c = el('div', 'cmt');
+        c.id = r.name;
+        c.style.scrollMarginTop = '96px';
         c.appendChild(icon(i));
         c.appendChild(el('h3', '', r.name));
         c.appendChild(el('p', '', r.intro || 'النبذة قيد التحديث.'));
@@ -82,5 +84,11 @@
       });
       guide.appendChild(g);
     });
+    if (location.hash && location.hash.length > 1) {
+      try {
+        var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) {}
+    }
   });
 })();

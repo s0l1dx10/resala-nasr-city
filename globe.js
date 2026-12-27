@@ -12,8 +12,9 @@
   var TEX = 'https://unpkg.com/three-globe@2.31.1/example/img/';
   var _v1, _v2;
 
-  function loadScript(src, cb) {
+  function loadScript(src, integrity, cb) {
     var s = document.createElement('script');
+    if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; }
     s.src = src; s.onload = cb; s.onerror = function () { showFallback(); };
     document.head.appendChild(s);
   }
@@ -29,14 +30,19 @@
     ov.innerHTML =
       '<div class="gl-head">' +
         '<span style="width:44px"></span>' +
-        '<div class="gl-title"><h2>' + (meta.title || '') + '</h2><p>' + (meta.subtitle || '') + '</p></div>' +
+        '<div class="gl-title"><h2></h2><p></p></div>' +
         '<button class="gl-close" type="button" aria-label="إغلاق">✕</button>' +
       '</div>' +
       '<button class="gl-skip" type="button">تخطي المقدمة</button>' +
       '<div class="gl-stage"><div class="gl-labels"></div></div>' +
       '<div class="gl-chips" role="group" aria-label="المحافظات"></div>' +
       '<div class="gl-card"><h3></h3><p class="gl-c1"></p><p class="gl-c2"></p><p class="gl-c3"></p><button class="gl-back" type="button">عودة للعرض العام</button></div>' +
-      '<div class="gl-fallback"><h3>' + (meta.title || '') + '</h3><p>' + (meta.subtitle || '') + '</p><ul></ul><p style="color:#8fb8d8;font-size:12px">الأرقام التفصيلية: ' + (meta.pending || 'قيد التحديث') + '</p></div>';
+      '<div class="gl-fallback"><h3></h3><p class="gl-fb-sub"></p><ul></ul><p class="gl-fb-note" style="color:#8fb8d8;font-size:12px"></p></div>';
+    ov.querySelector('.gl-title h2').textContent = meta.title || '';
+    ov.querySelector('.gl-title p').textContent = meta.subtitle || '';
+    ov.querySelector('.gl-fallback h3').textContent = meta.title || '';
+    ov.querySelector('.gl-fallback .gl-fb-sub').textContent = meta.subtitle || '';
+    ov.querySelector('.gl-fallback .gl-fb-note').textContent = 'الأرقام التفصيلية: ' + (meta.pending || 'قيد التحديث');
     document.body.appendChild(ov);
     ov.querySelector('.gl-close').addEventListener('click', close);
     ov.querySelector('.gl-back').addEventListener('click', resetView);
@@ -106,7 +112,11 @@
     document.body.style.overflow = 'hidden';
     if (!webglOK()) { showFallback(); return; }
     if (!renderer) {
-      loadScript('https://unpkg.com/three@0.160.0/build/three.min.js', function () { init(); });
+      loadScript(
+        'https://unpkg.com/three@0.160.0/build/three.min.js',
+        'sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O',
+        function () { init(); }
+      );
     } else if (!raf) animate();
   }
 
@@ -389,7 +399,7 @@
   /* زر النافبار على كل الصفحات */
   function injectNavBtn() {
     var nav = document.querySelector('nav.links');
-    if (!nav || nav.querySelector('.gl-nav-btn')) return;
+    if (!nav || nav.querySelector('.gl-nav-btn, [data-open-globe]')) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'gl-nav-btn'; b.textContent = 'الأماكن اللي وصلنالها 🌍';
     b.addEventListener('click', open);

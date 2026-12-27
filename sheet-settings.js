@@ -34,35 +34,42 @@
     csv(t).slice(1).forEach(function (c) { var k = (c[0] || '').trim(); if (k) S[k] = (c[1] || '').trim(); });
     if (list) {
       var li = list.querySelectorAll('li');
-      function setText(item, val, ltr) {
-        if (!item || !val) return;
+      function resetKeepSvg(item, node) {
+        if (!item) return;
+        var svg = item.querySelector('svg');
         item.textContent = '';
-        var s = document.createElement('span');
-        if (ltr) s.setAttribute('dir', 'ltr');
-        s.textContent = val;
-        item.appendChild(s);
+        if (svg) item.appendChild(svg);
+        var wrap = document.createElement('span');
+        wrap.appendChild(node);
+        item.appendChild(wrap);
       }
-      if (S.address) setText(li[0], 'العنوان: ' + S.address, false);
-      if (S.phone) {
+      if (S.address && li[0]) {
+        var addrNode = document.createTextNode('العنوان: ' + S.address);
+        resetKeepSvg(li[0], addrNode);
+      }
+      if (S.phone && li[1]) {
         var d = digits(S.phone);
         if (d) {
-          li[1].textContent = '';
           var a = document.createElement('a');
           a.href = 'tel:' + d; a.setAttribute('dir', 'ltr'); a.textContent = S.phone;
-          li[1].appendChild(a);
+          resetKeepSvg(li[1], a);
         }
       }
-      if (S.email && /^[^\s@<>"']+@[^\s@<>"']+$/.test(S.email)) {
-        li[2].textContent = '';
+      if (S.email && li[2] && /^[^\s@<>"']+@[^\s@<>"']+$/.test(S.email)) {
         var m = document.createElement('a');
-        m.href = 'mailto:' + S.email; m.textContent = S.email;
-        li[2].appendChild(m);
+        m.href = 'mailto:' + S.email; m.setAttribute('dir', 'ltr'); m.textContent = S.email;
+        resetKeepSvg(li[2], m);
       }
       var w = digits(S.whatsapp).replace(/^\+/, '');
       if (w && /^\d{8,15}$/.test(w)) {
-        var wi = document.createElement('li'), wa = document.createElement('a');
-        wa.href = 'https://wa.me/' + w; wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'تواصل عبر واتساب';
-        wi.appendChild(wa); list.appendChild(wi);
+        var existingWa = list.querySelector('a[href*="wa.me"]');
+        if (existingWa) {
+          existingWa.href = 'https://wa.me/' + w;
+        } else {
+          var wi = document.createElement('li'), wa = document.createElement('a');
+          wa.href = 'https://wa.me/' + w; wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'تواصل عبر واتساب';
+          wi.appendChild(wa); list.appendChild(wi);
+        }
       }
     }
     document.querySelectorAll('[data-set]').forEach(function (el) {

@@ -193,7 +193,7 @@
     detailBox.appendChild(hr);
     var nav = el('div', 'nd-nav');
     var b1 = el('a', 'btn btn-blue'); b1.href = 'news.html'; b1.textContent = 'الرجوع إلى الأخبار';
-    var b2 = el('a', 'nd-home'); b2.href = 'index.html'; b2.textContent = 'العودة للرئيسية';
+    var b2 = el('a', 'nd-home'); b2.href = './'; b2.textContent = 'العودة للرئيسية';
     nav.appendChild(b1); nav.appendChild(b2);
     detailBox.appendChild(nav);
   }

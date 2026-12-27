@@ -7,7 +7,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-app.disable('x-powered-by');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
@@ -15,16 +14,12 @@ const BLOCKED_FILES = new Set([
   '/server.js',
   '/package.json',
   '/package-lock.json',
-  '/bun.lock',
-  '/bun.lockb',
   '/metadata.json',
   '/.env',
   '/.env.example',
 ]);
 
 app.use((req, res, next) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   const reqPath = req.path.toLowerCase();
   if (
     BLOCKED_FILES.has(reqPath) ||
@@ -32,10 +27,6 @@ app.use((req, res, next) => {
     reqPath.startsWith('/.')
   ) {
     return res.status(404).sendFile(path.join(__dirname, '404.html'));
-  }
-  if (reqPath === '/index.html') {
-    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-    return res.redirect(301, '/' + qs);
   }
   next();
 });

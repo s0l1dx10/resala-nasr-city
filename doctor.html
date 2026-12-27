@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
-<link rel="stylesheet" href="styles.css?v=67">
+<link rel="stylesheet" href="styles.css?v=80">
 <link rel="stylesheet" href="globe.css?v=3">
 </head>
 <body>
@@ -29,7 +29,7 @@
 <header class="site">
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="قوافل طبية رسالة – فرع مدينة نصر">
-      <span class="mark"><img src="logo-160.png?v=39" srcset="logo-160.png?v=39 1x, logo-320.png?v=39 2x" width="75" height="66" alt="شعار قوافل طبية رسالة – مدينة نصر"></span>
+      <span class="mark"><img class="logo-light" src="assets/aistudio/logo_nasr_city-1__1__9eaa9175.png" width="78" height="66" alt="شعار قوافل طبية رسالة – مدينة نصر"><img class="logo-dark" src="assets/aistudio/logo_nasr_city_white__1___1__e7ea6bae.png" width="78" height="66" alt="شعار قوافل طبية رسالة – مدينة نصر"></span>
       <span class="bt"><b>قوافل طبية رسالة</b><span>فرع مدينة نصر</span></span>
     </a>
     <nav class="links" aria-label="التنقل الرئيسي">
@@ -126,18 +126,6 @@
           </div>
         </div>
         <div class="f-field">
-          <label>الأيام المتاحة</label>
-          <div class="f-days">
-            <label><input type="checkbox" name="days" value="السبت">السبت</label>
-            <label><input type="checkbox" name="days" value="الأحد">الأحد</label>
-            <label><input type="checkbox" name="days" value="الإثنين">الإثنين</label>
-            <label><input type="checkbox" name="days" value="الثلاثاء">الثلاثاء</label>
-            <label><input type="checkbox" name="days" value="الأربعاء">الأربعاء</label>
-            <label><input type="checkbox" name="days" value="الخميس">الخميس</label>
-            <label><input type="checkbox" name="days" value="الجمعة">الجمعة</label>
-          </div>
-        </div>
-        <div class="f-field">
           <label for="df-notes">ملاحظات (اختياري)</label>
           <textarea id="df-notes" name="notes" placeholder="أي تفاصيل إضافية تحب تضيفها عن مشاركتك أو الأوقات المناسبة ليك"></textarea>
         </div>
@@ -154,7 +142,7 @@
 <footer class="site">
   <div class="container f-g">
     <div class="f-brand">
-      <span class="mark"><img src="logo-160.png?v=39" srcset="logo-160.png?v=39 1x, logo-320.png?v=39 2x" width="84" height="74" alt="شعار قوافل طبية رسالة – مدينة نصر" loading="lazy"></span>
+      <span class="mark"><img src="assets/aistudio/logo_nasr_city_white__1___1__e7ea6bae.png" width="87" height="74" alt="شعار قوافل طبية رسالة – مدينة نصر" loading="lazy" decoding="async"></span>
       <b>قوافل طبية رسالة – فرع مدينة نصر</b>
       <p>إيد في إيد ننقذ مريض — منظومة شبابية تطوعية تقدم الرعاية الطبية والتوعية الصحية للمجتمع.</p>
       <div class="social">
@@ -206,10 +194,11 @@
   </div>
 </div>
 <div class="fabx"><a class="fx-b" href="donate.html" aria-label="تواصل معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span>تواصل</span></a><a class="fx-r" href="volunteer.html" aria-label="تطوع معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span>تطوع معنا</span></a></div>
-<script src="main.js?v=48" defer></script>
+<script src="main.js?v=51" defer></script>
 <script src="places.js?v=1" defer></script>
 <script src="globe.js?v=9" defer></script>
 <script src="sheet-settings.js?v=1" defer></script>
-<script src="doctor.js?v=1" defer></script>
+<script src="forms-config.js?v=2" defer></script>
+<script src="doctor.js?v=4" defer></script>
 </body>
 </html>

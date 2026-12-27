@@ -1,10 +1,14 @@
 /* Resala Nasr City: Doctor registration form.
-   POSTs to DOC_ENDPOINT (Google Apps Script /exec URL) saving to sheet tab "الأطباء".
-   NEVER shows success unless the endpoint explicitly responds HTTP OK with { ok: true }. */
+   POSTs to window.RNC_FORM_ENDPOINT (shared Apps Script /exec URL in forms-config.js)
+   saving to the Doctors sheet. NEVER shows success unless response is HTTP OK with { ok: true }. */
 (function () {
   'use strict';
 
-  var DOC_ENDPOINT = ''; /* Apps Script /exec URL goes here once deployed */
+  function getEndpoint() {
+    var eps = window.RNC_FORM_ENDPOINTS || {};
+    return String(eps.doctor || window.RNC_FORM_ENDPOINT || '').trim();
+  }
+  var DOC_ENDPOINT = getEndpoint();
 
   var form = document.getElementById('dform');
   if (!form) return;
@@ -78,9 +82,6 @@
     var degreeEl = form.querySelector('input[name="degree"]:checked');
     var degree = degreeEl ? degreeEl.value : '';
     var gov = document.getElementById('df-gov').value;
-    var days = Array.prototype.slice.call(form.querySelectorAll('input[name="days"]:checked')).map(function (c) {
-      return c.value;
-    });
     var notes = document.getElementById('df-notes').value.trim();
 
     if (!name) {
@@ -113,7 +114,8 @@
       return;
     }
 
-    if (!DOC_ENDPOINT) {
+    var endpoint = DOC_ENDPOINT || getEndpoint();
+    if (!endpoint) {
       pendEl.classList.add('show');
       return;
     }
@@ -126,7 +128,7 @@
       specialty: spec,
       degree: degree,
       gov: gov,
-      availableDays: days.join('، '),
+      availableDays: '',
       notes: notes,
       submittedAt: new Date().toISOString()
     };
@@ -137,9 +139,9 @@
     var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
 
-    fetch(DOC_ENDPOINT, {
+    fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify(payload),
       signal: ctl ? ctl.signal : undefined
     })

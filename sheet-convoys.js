@@ -177,7 +177,7 @@
     card.appendChild(el('p', '', msg || 'اللينك غير مكتمل، أو القافلة غير معلنة حاليًا. تقدر تشوف كل القوافل القادمة من صفحة القوافل.'));
     var cta = el('div', 'cta');
     var a1 = el('a', 'btn btn-blue', 'كل القوافل القادمة'); a1.href = 'convoys.html';
-    var a2 = el('a', 'btn btn-ghost', 'الصفحة الرئيسية'); a2.href = './';
+    var a2 = el('a', 'btn btn-ghost', 'الصفحة الرئيسية'); a2.href = 'index.html';
     cta.appendChild(a1); cta.appendChild(a2);
     card.appendChild(cta);
     detail.appendChild(card);

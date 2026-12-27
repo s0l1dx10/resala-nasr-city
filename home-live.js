@@ -60,7 +60,7 @@
         a.href = 'news.html';
         var im = new Image();
         var pid = driveId((r.photos || '').split(/[\s,;،]+/)[0]);
-        im.src = pid ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(pid) + '&sz=w1200' : 'hero-team-1280.jpg';
+        im.src = pid ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(pid) + '&sz=w1200' : 'hero-team-1280.jpg?v=2';
         im.alt = r.title;
         im.loading = ix === 0 ? 'eager' : 'lazy';
         im.decoding = 'async';

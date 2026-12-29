@@ -173,6 +173,7 @@
         if (timer) clearTimeout(timer);
         submitBtn.disabled = false;
         submitBtn.textContent = 'أرسل الطلب';
+        if (typeof window.RNC_APPLY_TEXTS === 'function') window.RNC_APPLY_TEXTS(form);
       });
   });
 })();

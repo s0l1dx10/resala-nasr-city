@@ -34,35 +34,56 @@
     csv(t).slice(1).forEach(function (c) { var k = (c[0] || '').trim(); if (k) S[k] = (c[1] || '').trim(); });
     if (list) {
       var li = list.querySelectorAll('li');
+      function replaceWithIcon(item, child) {
+        if (!item || !child) return;
+        var svgIcon = item.querySelector('svg');
+        item.textContent = '';
+        if (svgIcon) item.appendChild(svgIcon);
+        item.appendChild(child);
+      }
       function setText(item, val, ltr) {
         if (!item || !val) return;
-        item.textContent = '';
         var s = document.createElement('span');
         if (ltr) s.setAttribute('dir', 'ltr');
         s.textContent = val;
-        item.appendChild(s);
+        replaceWithIcon(item, s);
       }
       if (S.address) setText(li[0], 'العنوان: ' + S.address, false);
       if (S.phone) {
         var d = digits(S.phone);
         if (d) {
-          li[1].textContent = '';
           var a = document.createElement('a');
           a.href = 'tel:' + d; a.setAttribute('dir', 'ltr'); a.textContent = S.phone;
-          li[1].appendChild(a);
+          replaceWithIcon(li[1], a);
         }
       }
       if (S.email && /^[^\s@<>"']+@[^\s@<>"']+$/.test(S.email)) {
-        li[2].textContent = '';
         var m = document.createElement('a');
         m.href = 'mailto:' + S.email; m.textContent = S.email;
-        li[2].appendChild(m);
+        replaceWithIcon(li[2], m);
       }
       var w = digits(S.whatsapp).replace(/^\+/, '');
       if (w && /^\d{8,15}$/.test(w)) {
-        var wi = document.createElement('li'), wa = document.createElement('a');
+        var wa = document.createElement('a');
         wa.href = 'https://wa.me/' + w; wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'تواصل عبر واتساب';
-        wi.appendChild(wa); list.appendChild(wi);
+        if (li[3]) {
+          replaceWithIcon(li[3], wa);
+        } else {
+          var wi = document.createElement('li');
+          var wIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          wIcon.setAttribute('viewBox', '0 0 24 24');
+          wIcon.setAttribute('fill', 'none');
+          wIcon.setAttribute('stroke', 'currentColor');
+          wIcon.setAttribute('stroke-width', '2');
+          wIcon.setAttribute('stroke-linecap', 'round');
+          wIcon.setAttribute('stroke-linejoin', 'round');
+          wIcon.setAttribute('aria-hidden', 'true');
+          var wPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          wPath.setAttribute('d', 'M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z');
+          wIcon.appendChild(wPath);
+          wi.appendChild(wIcon);
+          wi.appendChild(wa); list.appendChild(wi);
+        }
       }
     }
     document.querySelectorAll('[data-set]').forEach(function (el) {

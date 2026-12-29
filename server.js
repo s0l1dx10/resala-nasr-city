@@ -7,6 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.disable('x-powered-by');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
@@ -15,11 +16,16 @@ const BLOCKED_FILES = new Set([
   '/package.json',
   '/package-lock.json',
   '/metadata.json',
+  '/bun.lock',
+  '/bun.lockb',
   '/.env',
   '/.env.example',
 ]);
 
 app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   const reqPath = req.path.toLowerCase();
   if (
     BLOCKED_FILES.has(reqPath) ||

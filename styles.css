@@ -1660,24 +1660,24 @@ body.home-page header.site{top:0;width:100%;max-width:100%;border-radius:0;borde
 body.home-page header.site.scrolled{box-shadow:0 8px 26px rgba(11,49,84,.10)}
 .dark body.home-page header.site{background:color-mix(in srgb,var(--card) 94%,transparent);border-bottom-color:var(--border);box-shadow:0 6px 24px rgba(0,0,0,.35)}
 body.home-page header.site .nav{width:min(var(--container),94%);margin-inline:auto;padding:.5rem 0;min-height:68px}
-body.home-page .hp-nav-vol{background:var(--red);color:var(--on-cta);box-shadow:var(--sh-cta)}
-body.home-page .hp-nav-vol:hover{color:var(--on-cta);filter:brightness(1.08)}
+.hp-nav-vol{background:var(--red);color:var(--on-cta);box-shadow:var(--sh-cta)}
+.hp-nav-vol:hover{color:var(--on-cta);filter:brightness(1.08)}
 @media(prefers-reduced-motion:no-preference){
-  body.home-page .hp-nav-vol{animation:volPulseRed 2.4s ease-out infinite}
-  body.home-page .hp-nav-vol:hover{animation-play-state:paused}
+  .hp-nav-vol{animation:volPulseRed 2.4s ease-out infinite}
+  .hp-nav-vol:hover{animation-play-state:paused}
 }
-body.home-page .hp-nav-vol .nv-mob{display:none}
+.hp-nav-vol .nv-mob{display:none}
 @media(max-width:1100px){
   body.home-page header.site .nav{width:95%;min-height:60px;padding:.35rem 0}
-  body.home-page .hp-nav-vol .nv-desk{display:none}
-  body.home-page .hp-nav-vol .nv-mob{display:inline}
+  .hp-nav-vol .nv-desk{display:none}
+  .hp-nav-vol .nv-mob{display:inline}
 }
 
 /* 2. Hero with photo fading smoothly into white (or dark background) */
 body.home-page .hp-hero{position:relative;overflow:hidden;background:#ffffff;padding:4.6rem 0 6.8rem;min-height:500px;display:flex;align-items:center}
 .dark body.home-page .hp-hero{background:var(--background)}
 body.home-page .hp-hero-bg{position:absolute;top:0;bottom:0;left:0;width:58%;pointer-events:none;overflow:hidden}
-body.home-page .hp-hero-bg picture,body.home-page .hp-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
+body.home-page .hp-hero-bg picture,body.home-page .hp-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block}
 body.home-page .hp-hero-bg::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
@@ -1827,10 +1827,26 @@ body.home-page .hp-testi-hint{width:100%;text-align:center;font-size:.8rem;font-
   body.home-page .hp-testi-ctrl{gap:.65rem}
 }
 
-/* 7. Blue footer */
+/* 7. Slogan CTA banner */
+body.home-page .hp-slogan-sec{padding:4.4rem 0;background:var(--off)}
+.dark body.home-page .hp-slogan-sec{background:var(--muted-bg)}
+body.home-page .hp-slogan-wrap{max-width:680px;margin-inline:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.15rem}
+body.home-page .hp-slogan-art{width:min(360px,82vw);height:auto;margin-inline:auto}
+.slogan-light{display:block}
+.slogan-dark{display:none}
+.dark .slogan-light{display:none}
+.dark .slogan-dark{display:block}
+body.home-page .hp-slogan-lead{margin:0;max-width:540px;font-size:1.06rem;line-height:1.85;color:var(--muted-t)}
+body.home-page .hp-slogan-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.85rem;margin-top:.35rem}
+@media(max-width:640px){
+  body.home-page .hp-slogan-sec{padding:3.2rem 0}
+  body.home-page .hp-slogan-art{width:min(280px,78vw)}
+}
+
+/* 8. Blue footer */
 body.home-page footer.site{background:var(--blue-d)}
 @media(prefers-reduced-motion:reduce){
-  body.home-page .hp-nav-vol,body.home-page .hp-conv-th img,body.home-page .hp-stat,body.home-page .hp-conv,body.home-page .hp-role,body.home-page .hp-testi,body.home-page .hp-testi-reel{animation:none!important;transition:none!important}
+  .hp-nav-vol,body.home-page .hp-conv-th img,body.home-page .hp-stat,body.home-page .hp-conv,body.home-page .hp-role,body.home-page .hp-testi,body.home-page .hp-testi-reel{animation:none!important;transition:none!important}
 }
 
 /* ===== Clickable committee cards & PDF.js canvas guide viewer ===== */

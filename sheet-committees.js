@@ -213,16 +213,28 @@
   function mergeWithGuides(sheetRows) {
     var rows = Array.isArray(sheetRows) ? sheetRows : [];
     var bySlug = {};
+    var extra = [];
     rows.forEach(function (r) {
       var matched = findGuide(r.name);
-      if (matched && !bySlug[matched.slug]) {
-        bySlug[matched.slug] = r;
+      if (matched) {
+        if (!bySlug[matched.slug]) bySlug[matched.slug] = r;
+      } else if (!r.demo) {
+        extra.push({
+          slug: '',
+          name: r.name,
+          cat: r.cat || 'عام',
+          intro: r.intro || '',
+          pdf: r.pdf || '',
+          guide: null,
+          demo: false
+        });
       }
     });
 
-    return LOCAL_GUIDES.map(function (g) {
+    var combined = LOCAL_GUIDES.map(function (g) {
       var r = bySlug[g.slug];
       return {
+        slug: g.slug,
         name: g.name,
         cat: g.cat,
         intro: (r && r.intro) ? r.intro : (g.intro || ''),
@@ -230,6 +242,29 @@
         demo: r ? !!r.demo : false
       };
     });
+    return combined.concat(extra);
+  }
+
+  function scrollToHashCard() {
+    var raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    var decoded = raw;
+    try { decoded = decodeURIComponent(raw); } catch (e) {}
+    var normTarget = normAr(decoded);
+    var cards = guide.querySelectorAll('.cmt');
+    var hit = null;
+    for (var k = 0; k < cards.length; k++) {
+      var card = cards[k];
+      if (card.id === decoded || card.id === normTarget || normAr(card.getAttribute('data-name') || '') === normTarget) {
+        hit = card;
+        break;
+      }
+    }
+    if (hit) {
+      setTimeout(function () {
+        hit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
   }
 
   load(function (rows) {
@@ -253,6 +288,8 @@
       byCat[cat].forEach(function (r, i) {
         if (r.guide) {
           var card = el('a', 'cmt cmt-link');
+          card.id = r.guide.slug;
+          card.setAttribute('data-name', r.name);
           card.href = 'guide.html?c=' + encodeURIComponent(r.guide.slug);
           card.setAttribute('aria-label', 'فتح دليل ' + r.name);
           card.appendChild(icon(i, r.guide.slug));
@@ -263,13 +300,22 @@
           g.appendChild(card);
         } else {
           var c = el('div', 'cmt');
+          c.id = r.name;
+          c.setAttribute('data-name', r.name);
           c.appendChild(icon(i));
           c.appendChild(el('h3', '', r.name));
           c.appendChild(el('p', '', r.intro || 'النبذة قيد التحديث.'));
+          if (r.pdf) {
+            var a = el('a', 'cmt-go', 'عرض الدليل ←');
+            a.href = r.pdf; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            c.appendChild(a);
+          }
           g.appendChild(c);
         }
       });
       guide.appendChild(g);
     });
+    scrollToHashCard();
   });
+  window.addEventListener('hashchange', scrollToHashCard);
 })();

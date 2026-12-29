@@ -381,7 +381,7 @@ async function initPresentation(entry) {
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      if (dx > 0) goToSlide(currentSlide + 1);
+      if (dx < 0) goToSlide(currentSlide + 1);
       else goToSlide(currentSlide - 1);
     }
   }, { passive: true });

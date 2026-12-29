@@ -184,7 +184,7 @@
 
       var coverPh = el('span', 'ph news-lb-ph');
       var coverImg = el('img', 'ph-img gal-img');
-      coverImg.src = img(photos[0], 1200);
+      coverImg.src = img(photos[0], 900);
       coverImg.setAttribute('data-full', img(photos[0], 1600));
       coverImg.alt = r.title;
       coverImg.loading = n === 0 ? 'eager' : 'lazy';
@@ -273,7 +273,9 @@
 
         var ph = el('span', 'ph news-lb-ph');
         var im = el('img', 'ph-img gal-img');
-        im.src = img(gItem.id, 800);
+        im.src = img(gItem.id, 480);
+        im.width = 480;
+        im.height = 480;
         im.setAttribute('data-full', img(gItem.id, 1600));
         im.alt = gItem.label;
         im.loading = 'lazy';
@@ -335,7 +337,7 @@
     var photos = ids(r.photos), stat = ids(r.stat)[0] || '';
     if (photos.length) {
       var fig = el('figure', 'nd-cover');
-      var im = el('img'); im.src = img(photos[0], 1400); im.alt = r.title; im.loading = 'eager'; im.decoding = 'async';
+      var im = el('img'); im.src = img(photos[0], 1000); im.alt = r.title; im.loading = 'eager'; im.decoding = 'async';
       fig.appendChild(im); detailBox.appendChild(fig);
     }
 
@@ -384,7 +386,7 @@
     if (stat) {
       var sb = block('أثر القافلة بالأرقام');
       var sf = el('figure', 'cv-stat');
-      var si = el('img'); si.src = img(stat, 1200); si.alt = 'تصميم إحصائيات: ' + r.title; si.loading = 'lazy'; si.decoding = 'async';
+      var si = el('img'); si.src = img(stat, 960); si.alt = 'تصميم إحصائيات: ' + r.title; si.loading = 'lazy'; si.decoding = 'async';
       si.addEventListener('error', function () { sf.classList.add('bad'); });
       sf.appendChild(si); sb.appendChild(sf); detailBox.appendChild(sb);
     }
@@ -394,7 +396,7 @@
       var g = el('div', 'cv-photos nd-photos');
       photos.slice(1).forEach(function (id) {
         var pi = el('img', 'cv-photo');
-        pi.src = img(id, 900); pi.alt = r.title; pi.loading = 'lazy'; pi.decoding = 'async';
+        pi.src = img(id, 640); pi.alt = r.title; pi.loading = 'lazy'; pi.decoding = 'async';
         pi.addEventListener('error', function () { pi.classList.add('bad'); });
         g.appendChild(pi);
       });
@@ -409,64 +411,97 @@
     detailBox.appendChild(nav);
   }
 
+  var CACHE_KEY = 'rnc_news_csv_v1';
+  var CACHE_TTL = 5 * 60 * 1000;
   var url = 'https://docs.google.com/spreadsheets/d/' + CFG.sheetId + '/gviz/tq?tqx=out:csv&headers=1&gid=' + CFG.gid;
-  function load() {
+
+  function readCache() {
+    try {
+      var raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.csv !== 'string' || !parsed.ts) return null;
+      return parsed;
+    } catch (e) { return null; }
+  }
+  function writeCache(text) {
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), csv: text })); } catch (e) {}
+  }
+
+  function renderCsv(t) {
+    var table = csv(t);
+    var headers = table[0] || [];
+    var colMap = detectColumns(headers);
+    var rows = table.slice(1).map(function (c) {
+      return {
+        pub: c[0],
+        date: c[1],
+        cat: c[2] || '',
+        title: (c[3] || '').trim(),
+        place: (c[4] || '').trim(),
+        desc: (c[5] || '').trim(),
+        photos: c[6],
+        stat: c[7],
+        demo: yes(c[8]),
+        code: (c[9] || '').trim(),
+        article: (c[10] || '').trim(),
+        benef: (c[11] || '').trim(),
+        vols: (c[12] || '').trim(),
+        specs: c[13],
+        services: c[14],
+        totalLabel: colMap.totalLabel !== -1 ? (c[colMap.totalLabel] || '').trim() : '',
+        details: colMap.details !== -1 ? (c[colMap.details] || '').trim() : ''
+      };
+    }).filter(function (r) { return yes(r.pub) && r.title; });
+    rows.forEach(function (r) { r.k = dateInfo(r.date).key; });
+    rows.sort(function (a, b) { return b.k - a.k; });
+    var wantId = new URLSearchParams(location.search).get('id');
+    if (wantId && detailBox) { renderDetail(rows, wantId); return; }
+    if (detailBox) detailBox.hidden = true;
+    box.textContent = '';
+    if (!rows.length) {
+      box.appendChild(el('p', 'cv-empty', 'لا توجد أخبار منشورة حاليًا.'));
+      return;
+    }
+    rows.forEach(function (r, i) { box.appendChild(buildNewsCard(r, i)); });
+    if (note) {
+      var anyReal = rows.some(function (r) { return !r.demo; });
+      if (!anyReal) note.textContent = 'كل الأخبار والصور محتوى تجريبي للعرض.';
+      else if (rows.some(function (r) { return r.demo; })) note.textContent = 'العناصر الموسومة «محتوى تجريبي» أمثلة للعرض فقط.';
+      else note.hidden = true;
+    }
+    var on = document.querySelector('[data-group="news"] .f-chip.on');
+    if (on && on.getAttribute('data-filter') !== 'all') on.click();
+  }
+
+  var lastCsv = '';
+  function load(forceFresh) {
+    var cached = !forceFresh ? readCache() : null;
+    if (cached && cached.csv !== lastCsv) {
+      lastCsv = cached.csv;
+      renderCsv(cached.csv);
+    }
+    if (cached && (Date.now() - cached.ts) <= CACHE_TTL) return;
+
     var ctl = window.AbortController ? new AbortController() : null;
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
-    fetch(url + '&_=' + Date.now(), ctl ? { signal: ctl.signal } : {}).then(function (r) {
+    var reqUrl = forceFresh ? (url + '&_=' + Date.now()) : url;
+    fetch(reqUrl, ctl ? { signal: ctl.signal } : {}).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.text();
     }).then(function (t) {
       clearTimeout(to);
-      var table = csv(t);
-      var headers = table[0] || [];
-      var colMap = detectColumns(headers);
-      var rows = table.slice(1).map(function (c) {
-        return {
-          pub: c[0],
-          date: c[1],
-          cat: c[2] || '',
-          title: (c[3] || '').trim(),
-          place: (c[4] || '').trim(),
-          desc: (c[5] || '').trim(),
-          photos: c[6],
-          stat: c[7],
-          demo: yes(c[8]),
-          code: (c[9] || '').trim(),
-          article: (c[10] || '').trim(),
-          benef: (c[11] || '').trim(),
-          vols: (c[12] || '').trim(),
-          specs: c[13],
-          services: c[14],
-          totalLabel: colMap.totalLabel !== -1 ? (c[colMap.totalLabel] || '').trim() : '',
-          details: colMap.details !== -1 ? (c[colMap.details] || '').trim() : ''
-        };
-      }).filter(function (r) { return yes(r.pub) && r.title; });
-      rows.forEach(function (r) { r.k = dateInfo(r.date).key; });
-      rows.sort(function (a, b) { return b.k - a.k; });
-      var wantId = new URLSearchParams(location.search).get('id');
-      if (wantId && detailBox) { renderDetail(rows, wantId); return; }
-      if (detailBox) detailBox.hidden = true;
-      box.textContent = '';
-      if (!rows.length) {
-        box.appendChild(el('p', 'cv-empty', 'لا توجد أخبار منشورة حاليًا.'));
-        return;
+      if (t !== lastCsv) {
+        lastCsv = t;
+        renderCsv(t);
       }
-      rows.forEach(function (r, i) { box.appendChild(buildNewsCard(r, i)); });
-      if (note) {
-        var anyReal = rows.some(function (r) { return !r.demo; });
-        if (!anyReal) note.textContent = 'كل الأخبار والصور محتوى تجريبي للعرض.';
-        else if (rows.some(function (r) { return r.demo; })) note.textContent = 'العناصر الموسومة «محتوى تجريبي» أمثلة للعرض فقط.';
-        else note.hidden = true;
-      }
-      var on = document.querySelector('[data-group="news"] .f-chip.on');
-      if (on && on.getAttribute('data-filter') !== 'all') on.click();
+      writeCache(t);
     }).catch(function () {
       clearTimeout(to);
-      if (!box.querySelector('[data-cat], .news-card, .ph')) box.innerHTML = fallback;
+      if (!lastCsv && !box.querySelector('[data-cat], .news-card, .ph')) box.innerHTML = fallback;
       if (note && !box.firstChild) note.textContent = 'تعذر تحميل آخر الأخبار الآن، والمعروض نسخة محفوظة تجريبية.';
     });
   }
-  load();
-  setInterval(function () { if (!document.hidden) load(); }, 120000);
+  load(false);
+  setInterval(function () { if (!document.hidden) load(true); }, 120000);
 })();

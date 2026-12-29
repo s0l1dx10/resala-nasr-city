@@ -34,6 +34,10 @@ app.use((req, res, next) => {
   ) {
     return res.status(404).sendFile(path.join(__dirname, '404.html'));
   }
+  if (reqPath === '/index.html') {
+    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    return res.redirect(301, '/' + qs);
+  }
   next();
 });
 

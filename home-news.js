@@ -21,8 +21,24 @@
 
   /* ---- 1) Latest 3 convoys from existing published news ---- */
   if (latest && window.fetch) {
+    var CACHE_KEY = 'rnc_news_csv_v1';
+    var CACHE_TTL = 5 * 60 * 1000;
     var url = 'https://docs.google.com/spreadsheets/d/'+CFG.sheetId+'/gviz/tq?tqx=out:csv&headers=1&gid='+CFG.gid;
-    fetch(url+'&_='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+
+    function readCache() {
+      try {
+        var raw = sessionStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.csv !== 'string' || !parsed.ts) return null;
+        return parsed;
+      } catch (e) { return null; }
+    }
+    function writeCache(text) {
+      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), csv: text })); } catch (e) {}
+    }
+
+    function renderLatest(t) {
       var rows = csv(t).slice(1).map(function(c){
         return {pub:c[0],date:c[1],cat:(c[2]||'').trim(),title:(c[3]||'').trim(),place:(c[4]||'').trim(),desc:(c[5]||'').trim(),photos:ids(c[6]),demo:yes(c[8]),code:(c[9]||'').trim()};
       }).filter(function(r){return yes(r.pub)&&r.title;});
@@ -42,7 +58,9 @@
         var th = el('div','hp-conv-th');
         if (r.photos.length) {
           var im = el('img');
-          im.src = img(r.photos[0],900);
+          im.src = img(r.photos[0],600);
+          im.width = 600;
+          im.height = 375;
           im.alt = r.title;
           im.loading = 'lazy';
           im.decoding = 'async';
@@ -77,10 +95,25 @@
         card.appendChild(body);
         latest.appendChild(card);
       });
-    }).catch(function(){
-      latest.textContent = '';
-      latest.appendChild(el('p','cv-empty','تعذر تحميل القوافل حاليًا.'));
-    });
+    }
+
+    var cached = readCache();
+    if (cached) {
+      renderLatest(cached.csv);
+    }
+    if (!cached || (Date.now() - cached.ts) > CACHE_TTL) {
+      fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+        if (!cached || cached.csv !== t) {
+          renderLatest(t);
+        }
+        writeCache(t);
+      }).catch(function(){
+        if (!cached) {
+          latest.textContent = '';
+          latest.appendChild(el('p','cv-empty','تعذر تحميل القوافل حاليًا.'));
+        }
+      });
+    }
   }
 
   /* ---- 2) 4 non-doctor cards from "اللجان" tab ---- */

@@ -15,9 +15,9 @@ const BLOCKED_FILES = new Set([
   '/server.js',
   '/package.json',
   '/package-lock.json',
+  '/metadata.json',
   '/bun.lock',
   '/bun.lockb',
-  '/metadata.json',
   '/.env',
   '/.env.example',
 ]);
@@ -25,6 +25,7 @@ const BLOCKED_FILES = new Set([
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   const reqPath = req.path.toLowerCase();
   if (
     BLOCKED_FILES.has(reqPath) ||

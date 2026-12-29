@@ -12,10 +12,14 @@
   var TEX = 'https://unpkg.com/three-globe@2.31.1/example/img/';
   var _v1, _v2;
 
-  function loadScript(src, integrity, cb) {
+  var THREE_SRI = 'sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O';
+
+  function loadScript(src, sri, cb) {
     var s = document.createElement('script');
-    if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; }
-    s.src = src; s.onload = cb; s.onerror = function () { showFallback(); };
+    s.src = src;
+    if (sri) { s.integrity = sri; s.crossOrigin = 'anonymous'; }
+    s.onload = cb;
+    s.onerror = function () { showFallback(); };
     document.head.appendChild(s);
   }
 
@@ -112,11 +116,7 @@
     document.body.style.overflow = 'hidden';
     if (!webglOK()) { showFallback(); return; }
     if (!renderer) {
-      loadScript(
-        'https://unpkg.com/three@0.160.0/build/three.min.js',
-        'sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O',
-        function () { init(); }
-      );
+      loadScript('https://unpkg.com/three@0.160.0/build/three.min.js', THREE_SRI, function () { init(); });
     } else if (!raf) animate();
   }
 
@@ -396,17 +396,13 @@
     renderer.render(scene, camera);
   }
 
-  /* زر النافبار على كل الصفحات */
-  function injectNavBtn() {
-    var nav = document.querySelector('nav.links');
-    if (!nav || nav.querySelector('.gl-nav-btn, [data-open-globe]')) return;
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'gl-nav-btn'; b.textContent = 'الأماكن اللي وصلنالها 🌍';
-    b.addEventListener('click', open);
-    nav.appendChild(b);
-  }
+  /* ربط أزرار «الأماكن اللي وصلنالها» في قائمة المزيد وقائمة الموبايل */
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-open-globe]')) {
+      e.preventDefault();
+      open();
+    }
+  });
 
   window.openGlobe = open;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectNavBtn);
-  else injectNavBtn();
 })();

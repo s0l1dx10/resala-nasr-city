@@ -34,40 +34,54 @@
     csv(t).slice(1).forEach(function (c) { var k = (c[0] || '').trim(); if (k) S[k] = (c[1] || '').trim(); });
     if (list) {
       var li = list.querySelectorAll('li');
-      function resetKeepSvg(item, node) {
-        if (!item) return;
-        var svg = item.querySelector('svg');
+      function replaceWithIcon(item, child) {
+        if (!item || !child) return;
+        var svgIcon = item.querySelector('svg');
         item.textContent = '';
-        if (svg) item.appendChild(svg);
-        var wrap = document.createElement('span');
-        wrap.appendChild(node);
-        item.appendChild(wrap);
+        if (svgIcon) item.appendChild(svgIcon);
+        item.appendChild(child);
       }
-      if (S.address && li[0]) {
-        var addrNode = document.createTextNode('العنوان: ' + S.address);
-        resetKeepSvg(li[0], addrNode);
+      function setText(item, val, ltr) {
+        if (!item || !val) return;
+        var s = document.createElement('span');
+        if (ltr) s.setAttribute('dir', 'ltr');
+        s.textContent = val;
+        replaceWithIcon(item, s);
       }
-      if (S.phone && li[1]) {
+      if (S.address) setText(li[0], 'العنوان: ' + S.address, false);
+      if (S.phone) {
         var d = digits(S.phone);
         if (d) {
           var a = document.createElement('a');
           a.href = 'tel:' + d; a.setAttribute('dir', 'ltr'); a.textContent = S.phone;
-          resetKeepSvg(li[1], a);
+          replaceWithIcon(li[1], a);
         }
       }
-      if (S.email && li[2] && /^[^\s@<>"']+@[^\s@<>"']+$/.test(S.email)) {
+      if (S.email && /^[^\s@<>"']+@[^\s@<>"']+$/.test(S.email)) {
         var m = document.createElement('a');
-        m.href = 'mailto:' + S.email; m.setAttribute('dir', 'ltr'); m.textContent = S.email;
-        resetKeepSvg(li[2], m);
+        m.href = 'mailto:' + S.email; m.textContent = S.email;
+        replaceWithIcon(li[2], m);
       }
       var w = digits(S.whatsapp).replace(/^\+/, '');
       if (w && /^\d{8,15}$/.test(w)) {
-        var existingWa = list.querySelector('a[href*="wa.me"]');
-        if (existingWa) {
-          existingWa.href = 'https://wa.me/' + w;
+        var wa = document.createElement('a');
+        wa.href = 'https://wa.me/' + w; wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'تواصل عبر واتساب';
+        if (li[3]) {
+          replaceWithIcon(li[3], wa);
         } else {
-          var wi = document.createElement('li'), wa = document.createElement('a');
-          wa.href = 'https://wa.me/' + w; wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'تواصل عبر واتساب';
+          var wi = document.createElement('li');
+          var wIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          wIcon.setAttribute('viewBox', '0 0 24 24');
+          wIcon.setAttribute('fill', 'none');
+          wIcon.setAttribute('stroke', 'currentColor');
+          wIcon.setAttribute('stroke-width', '2');
+          wIcon.setAttribute('stroke-linecap', 'round');
+          wIcon.setAttribute('stroke-linejoin', 'round');
+          wIcon.setAttribute('aria-hidden', 'true');
+          var wPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          wPath.setAttribute('d', 'M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z');
+          wIcon.appendChild(wPath);
+          wi.appendChild(wIcon);
           wi.appendChild(wa); list.appendChild(wi);
         }
       }

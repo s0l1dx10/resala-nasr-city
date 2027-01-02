@@ -70,13 +70,32 @@ if(fsite){
 }
 
 /* count-up */
+function fmtCount(v,dec,suf){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;}
 function cnum(el){
-  var t=parseFloat(el.getAttribute('data-count')),dec=el.getAttribute('data-dec')|0,suf=el.getAttribute('data-suf')||'',dur=1400,st=null;
-  function fmt(v){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;}
-  if(reduced){el.textContent=fmt(t);return;}
-  function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/dur,1),e=1-Math.pow(1-p,3);el.textContent=fmt(t*e);if(p<1)requestAnimationFrame(step);}
-  requestAnimationFrame(step);
+  if(el._cnumRaf){cancelAnimationFrame(el._cnumRaf);el._cnumRaf=null;}
+  var t=parseFloat(el.getAttribute('data-count')),dec=el.getAttribute('data-dec')|0,suf=el.getAttribute('data-suf')||'';
+  if(isNaN(t))return;
+  if(reduced){el.textContent=fmtCount(t,dec,suf);el._cnumDone=true;return;}
+  var dur=1400,st=null;
+  function step(ts){
+    if(!st)st=ts;
+    var p=Math.min((ts-st)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=fmtCount(t*e,dec,suf);
+    if(p<1){el._cnumRaf=requestAnimationFrame(step);}
+    else{el._cnumRaf=null;el._cnumDone=true;el.textContent=fmtCount(t,dec,suf);}
+  }
+  el._cnumRaf=requestAnimationFrame(step);
 }
+window.RNC_SET_COUNT=function(el,val){
+  if(!el||isNaN(val))return;
+  var num=Number(val),dec=el.getAttribute('data-dec')|0,suf=el.getAttribute('data-suf')||'';
+  el.setAttribute('data-count',String(num));
+  if(el._cnumRaf||el._cnumDone){
+    if(el._cnumRaf){cancelAnimationFrame(el._cnumRaf);el._cnumRaf=null;}
+    el.textContent=fmtCount(num,dec,suf);
+    el._cnumDone=true;
+  }
+};
 var cu=document.querySelectorAll('[data-count]');
 if('IntersectionObserver' in window){
   var io2=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){cnum(x.target);io2.unobserve(x.target);}});},{threshold:.4});
@@ -212,20 +231,21 @@ if(lb){lb.addEventListener('click',function(e){if(e.target===lb||e.target.closes
     modal.innerHTML=
       '<div class="vol-modal-box">'+
         '<button type="button" class="vol-modal-x" aria-label="إغلاق">✕</button>'+
-        '<h2 class="vol-modal-title" id="vol-modal-title">هتتطوع معنا إزاي؟</h2>'+
-        '<p class="vol-modal-sub">اختر طريقة المشاركة المناسبة ليك</p>'+
+        '<h2 class="vol-modal-title" id="vol-modal-title" data-set="vol_modal_title">هتتطوع معنا إزاي؟</h2>'+
+        '<p class="vol-modal-sub" data-set="vol_modal_sub">اختر طريقة المشاركة المناسبة ليك</p>'+
         '<div class="vol-split">'+
           '<a class="vol-choice vol-c-user" href="volunteer.html" data-vol-direct>'+
             '<span class="vc-ic">'+USER_IC+'</span>'+
-            '<span class="vc-txt"><b>متطوع</b><span>انضم لإحدى لجان القافلة</span></span>'+
+            '<span class="vc-txt"><b data-set="vol_modal_vol_title">متطوع</b><span data-set="vol_modal_vol_desc">انضم لإحدى لجان القافلة</span></span>'+
           '</a>'+
           '<a class="vol-choice vol-c-doc" href="doctor.html" data-vol-direct>'+
             '<span class="vc-ic">'+DOC_IC+'</span>'+
-            '<span class="vc-txt"><b>طبيب</b><span>شارك في الكشف الطبي</span></span>'+
+            '<span class="vc-txt"><b data-set="vol_modal_doc_title">طبيب</b><span data-set="vol_modal_doc_desc">شارك في الكشف الطبي</span></span>'+
           '</a>'+
         '</div>'+
       '</div>';
     document.body.appendChild(modal);
+    if(typeof window.RNC_APPLY_TEXTS==='function')window.RNC_APPLY_TEXTS(modal);
     modal.addEventListener('click',function(e){
       if(e.target===modal||e.target.closest('.vol-modal-x'))closeChooser();
     });
@@ -289,4 +309,179 @@ if(lb){lb.addEventListener('click',function(e){if(e.target===lb||e.target.closes
   });
 
   window.openVolunteerChooser=openChooser;
+})();
+
+/* contact methods modal (triggered on التواصل معنا / تواصل clicks across all pages) */
+(function(){
+  'use strict';
+  var modal=null,lastFocus=null;
+  var DEFAULTS={
+    phone:'+20 10 50157677',
+    whatsapp:'201050157677',
+    email:'quawfelmnasr@gmail.com',
+    address:'مقر فرع مدينة نصر (على خرائط جوجل)',
+    mapUrl:'https://maps.app.goo.gl/XCT3jmu8VGDptG2g8',
+    facebook:'https://www.facebook.com/MedicalConvoys.NasrCity',
+    instagram:'https://www.instagram.com/qwafil_tebyah_m.n/',
+    linkedin:'https://www.linkedin.com/company/resala-nasr-city',
+    tiktok:'https://www.tiktok.com/@qwafil_tebyah_m.n'
+  };
+  var ICONS={
+    wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>',
+    phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>',
+    email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+    fb:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V7a1 1 0 0 1 1-1h1.5V3H14a4 4 0 0 0-4 4v1.5H8V12h2v9h4v-9h2.2l.8-3.5z"/></svg>',
+    ig:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 8.6A3.4 3.4 0 1 0 12 15.4 3.4 3.4 0 0 0 12 8.6Zm0-2A5.4 5.4 0 1 1 12 17.4 5.4 5.4 0 0 1 12 6.6Zm6.9-.3a1.26 1.26 0 1 1-2.52 0 1.26 1.26 0 0 1 2.52 0ZM12 4.2c2.5 0 2.8 0 3.8.06a5.2 5.2 0 0 1 1.8.33 3.1 3.1 0 0 1 1.8 1.8c.22.56.3 1.14.33 1.8.05 1 .06 1.3.06 3.8s0 2.8-.06 3.8a5.2 5.2 0 0 1-.33 1.8 3.1 3.1 0 0 1-1.8 1.8c-.56.22-1.14.3-1.8.33-1 .05-1.3.06-3.8.06s-2.8 0-3.8-.06a5.2 5.2 0 0 1-1.8-.33 3.1 3.1 0 0 1-1.8-1.8 5.2 5.2 0 0 1-.33-1.8c-.05-1-.06-1.3-.06-3.8s0-2.8.06-3.8a5.2 5.2 0 0 1 .33-1.8 3.1 3.1 0 0 1 1.8-1.8c.56-.22 1.14-.3 1.8-.33 1-.05 1.3-.06 3.8-.06M12 2.5c-2.6 0-2.9 0-3.9.06a6.9 6.9 0 0 0-2.3.43 4.9 4.9 0 0 0-2.8 2.8 6.9 6.9 0 0 0-.43 2.3C2.5 9.1 2.5 9.4 2.5 12s0 2.9.06 3.9c.08.84.22 1.6.43 2.3a4.9 4.9 0 0 0 2.8 2.8c.72.2 1.47.35 2.3.43 1 .05 1.3.06 3.9.06s2.9 0 3.9-.06a6.9 6.9 0 0 0 2.3-.43 4.9 4.9 0 0 0 2.8-2.8c.2-.72.35-1.47.43-2.3.05-1 .06-1.3.06-3.9s0-2.9-.06-3.9a6.9 6.9 0 0 0-.43-2.3 4.9 4.9 0 0 0-2.8-2.8 6.9 6.9 0 0 0-2.3-.43C14.9 2.5 14.6 2.5 12 2.5Z"/></svg>',
+    li:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.06 8.22C14.12 8.22 13.25 9.29 12.76 10.07V8.5H9.39C9.43 9.48 9.39 19.5 9.39 19.5H12.76V13.36C12.76 13.02 12.79 12.69 12.89 12.45C13.16 11.78 13.78 11.09 14.82 11.09C16.18 11.09 16.73 12.13 16.73 13.65V19.5H20.1V13.26C20.1 13.18 20.44 13.1 20.44 13.02Z"/></svg>',
+    tt:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3a4.7 4.7 0 0 0 4 4.6v3a7.7 7.7 0 0 1-4-1.2v5.4a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.6 2.4V3h3Z"/></svg>'
+  };
+
+  function okHttps(u){return /^https:\/\/[^\s"'<>]+$/.test((u||'').trim());}
+  function digits(s){return (s||'').replace(/[^\d+]/g,'');}
+
+  function makeItem(cls,href,target,iconSvg,title,valTxt,ltr){
+    var a=document.createElement('a');
+    a.className='ct-item '+cls;
+    a.href=href;
+    if(target){a.target=target;a.rel='noopener noreferrer';}
+    var ic=document.createElement('span');
+    ic.className='ct-ic';
+    ic.innerHTML=iconSvg;
+    var tx=document.createElement('span');
+    tx.className='ct-txt';
+    var b=document.createElement('b');
+    b.textContent=title;
+    var sp=document.createElement('span');
+    if(ltr)sp.setAttribute('dir','ltr');
+    sp.textContent=valTxt;
+    tx.appendChild(b);tx.appendChild(sp);
+    a.appendChild(ic);a.appendChild(tx);
+    return a;
+  }
+
+  function populate(){
+    if(!modal)return;
+    var S=window.RNC_SETTINGS||{};
+    var list=modal.querySelector('.ct-list');
+    var soc=modal.querySelector('.ct-social');
+    if(!list||!soc)return;
+    list.textContent='';
+    soc.textContent='';
+
+    var phoneRaw=(S.phone||'').trim()||DEFAULTS.phone;
+    var phoneDig=digits(phoneRaw)||digits(DEFAULTS.phone);
+    var waDig=(digits(S.whatsapp)||digits(DEFAULTS.whatsapp)).replace(/^\+/,'');
+    var waDisplay=(S.whatsapp||'').trim()||DEFAULTS.phone;
+    var emailVal=(S.email||'').trim();
+    if(!/^[^\s@<>"']+@[^\s@<>"']+$/.test(emailVal))emailVal=DEFAULTS.email;
+    var addrVal=(S.address||'').trim()||DEFAULTS.address;
+
+    list.appendChild(makeItem('ct-wa','https://wa.me/'+waDig,'_blank',ICONS.wa,'واتساب',waDisplay,true));
+    list.appendChild(makeItem('ct-ph','tel:'+phoneDig,'',ICONS.phone,'الاتصال الهاتفي',phoneRaw,true));
+    list.appendChild(makeItem('ct-em','mailto:'+emailVal,'',ICONS.email,'البريد الإلكتروني',emailVal,true));
+    list.appendChild(makeItem('ct-mp',DEFAULTS.mapUrl,'_blank',ICONS.map,'مقر الفرع',addrVal,false));
+
+    var socials=[
+      {name:'فيسبوك',url:okHttps(S.facebook)?S.facebook:DEFAULTS.facebook,ic:ICONS.fb},
+      {name:'إنستجرام',url:okHttps(S.instagram)?S.instagram:DEFAULTS.instagram,ic:ICONS.ig},
+      {name:'لينكدإن',url:okHttps(S.linkedin)?S.linkedin:DEFAULTS.linkedin,ic:ICONS.li},
+      {name:'تيك توك',url:okHttps(S.tiktok)?S.tiktok:DEFAULTS.tiktok,ic:ICONS.tt}
+    ];
+    socials.forEach(function(sc){
+      var s=document.createElement('a');
+      s.className='ct-soc';
+      s.href=sc.url;s.target='_blank';s.rel='noopener noreferrer';
+      s.setAttribute('aria-label',sc.name);
+      s.innerHTML=sc.ic+'<span>'+sc.name+'</span>';
+      soc.appendChild(s);
+    });
+  }
+
+  function buildModal(){
+    if(modal)return modal;
+    var existing=document.querySelector('.ct-modal');
+    if(existing&&existing.parentNode)existing.parentNode.removeChild(existing);
+    modal=document.createElement('div');
+    modal.className='ct-modal';
+    modal.setAttribute('role','dialog');
+    modal.setAttribute('aria-modal','true');
+    modal.setAttribute('aria-labelledby','ct-modal-title');
+    modal.setAttribute('aria-hidden','true');
+    var onDonatePage=/(?:^|\/)donate\.html(?:$|[?#])/i.test(location.pathname||'');
+    modal.innerHTML=
+      '<div class="ct-modal-box">'+
+        '<button type="button" class="vol-modal-x ct-modal-x" aria-label="إغلاق">✕</button>'+
+        '<h2 class="vol-modal-title" id="ct-modal-title">طرق التواصل معنا</h2>'+
+        '<p class="vol-modal-sub">تواصل مع فريق قوافل طبية رسالة – فرع مدينة نصر عبر أي من القنوات الرسمية التالية</p>'+
+        '<div class="ct-list"></div>'+
+        '<div class="ct-social" aria-label="حسابات التواصل الاجتماعي"></div>'+
+        (onDonatePage?'':'<a class="ct-page-link" href="donate.html" data-contact-direct>فتح صفحة التواصل الكاملة ←</a>')+
+      '</div>';
+    document.body.appendChild(modal);
+    populate();
+    modal.addEventListener('click',function(e){
+      if(e.target===modal||e.target.closest('.ct-modal-x'))closeContact();
+    });
+    return modal;
+  }
+
+  function openContact(trigger){
+    buildModal();
+    populate();
+    var src=trigger||document.activeElement;
+    if(src&&src.closest&&src.closest('.m-menu')&&!document.body.classList.contains('menu-open')){
+      src=document.querySelector('.burger')||src;
+    }
+    lastFocus=src;
+    modal.setAttribute('aria-hidden','false');
+    void modal.offsetWidth;
+    modal.classList.add('open');
+    document.body.style.overflow='hidden';
+    var xBtn=modal.querySelector('.ct-modal-x');
+    if(xBtn)xBtn.focus();
+  }
+
+  function closeContact(){
+    if(!modal||!modal.classList.contains('open'))return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    if(!document.body.classList.contains('menu-open')){
+      document.body.style.overflow='';
+    }
+    if(lastFocus&&typeof lastFocus.focus==='function'){
+      var f=lastFocus;lastFocus=null;
+      if(document.contains(f)&&!(f.closest&&f.closest('.m-menu')&&!document.body.classList.contains('menu-open'))){
+        f.focus();
+      }else{
+        var bb=document.querySelector('.burger');
+        if(bb)bb.focus();
+      }
+    }
+  }
+
+  function isContactTrigger(el){
+    if(!el)return false;
+    if((modal&&modal.contains(el))||el.closest('.ct-modal,.vol-modal,.f-contact')||el.hasAttribute('data-contact-direct'))return false;
+    if(el.hasAttribute('data-contact-modal'))return true;
+    if(el.tagName==='A'){
+      var href=(el.getAttribute('href')||'').trim();
+      if(/(?:^|\/)donate\.html(?:[?#]|$)/i.test(href))return true;
+    }
+    return false;
+  }
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&modal&&modal.classList.contains('open'))closeContact();
+  });
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var el=e.target&&e.target.closest&&e.target.closest('a,button,[data-contact-modal]');
+    if(!isContactTrigger(el))return;
+    e.preventDefault();
+    openContact(el);
+  });
+
+  window.openContactModal=openContact;
+  window.RNC_REFRESH_CONTACT=populate;
 })();

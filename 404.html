@@ -26,36 +26,36 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
-<link rel="stylesheet" href="styles.css?v=82">
+<link rel="stylesheet" href="styles.css?v=83">
 <link rel="stylesheet" href="globe.css?v=4">
 
 </head>
 <body>
-<a class="skip" href="#main">تخطي إلى المحتوى</a>
+<a class="skip" href="#main" data-set="skip_to_content">تخطي إلى المحتوى</a>
 <header class="site">
   <div class="container nav">
     <a class="brand" href="./" aria-label="قوافل طبية رسالة – فرع مدينة نصر">
       <span class="mark"><img class="logo-light" src="logo-160.png?v=39" srcset="logo-160.png?v=39 1x, logo-320.png?v=39 2x" width="75" height="66" alt="شعار قوافل طبية رسالة – مدينة نصر"><img class="logo-dark" src="logo-white-160.png?v=1" srcset="logo-white-160.png?v=1 1x, logo-white-320.png?v=1 2x" width="75" height="66" alt="" aria-hidden="true"></span>
-      <span class="bt"><b>قوافل طبية رسالة</b><span>فرع مدينة نصر</span></span>
+      <span class="bt"><b data-set="brand_name">قوافل طبية رسالة</b><span data-set="brand_branch">فرع مدينة نصر</span></span>
     </a>
     <nav class="links" aria-label="التنقل الرئيسي">
-      <a href="./">الرئيسية</a>
-      <a href="convoys.html">قوافلنا</a>
-      <a href="impact.html">إنجازاتنا</a>
-      <a href="committees.html">الفرق واللجان</a>
+      <a href="./" data-set="nav_home">الرئيسية</a>
+      <a href="convoys.html" data-set="nav_convoys">قوافلنا</a>
+      <a href="impact.html" data-set="nav_impact">إنجازاتنا</a>
+      <a href="committees.html" data-set="nav_committees">الفرق واللجان</a>
       <div class="nav-more">
-        <button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="menu">المزيد <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="menu"><span data-set="nav_more">المزيد</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="nav-more-menu" role="menu">
-          <a href="news.html" role="menuitem">أخبارنا</a>
-          <a href="gallery.html" role="menuitem">معرض الصور</a>
-          <a href="partners.html" role="menuitem">شراكات</a>
-          <a href="about.html" role="menuitem">عن الفرع</a>
-          <a href="donate.html" role="menuitem">تواصل معنا</a>
-          <button type="button" role="menuitem" data-open-globe>الأماكن اللي وصلنالها</button>
+          <a href="news.html" role="menuitem" data-set="nav_news">أخبارنا</a>
+          <a href="gallery.html" role="menuitem" data-set="nav_gallery">معرض الصور</a>
+          <a href="partners.html" role="menuitem" data-set="nav_partners">شراكات</a>
+          <a href="about.html" role="menuitem" data-set="nav_about">عن الفرع</a>
+          <a href="donate.html" role="menuitem" data-set="nav_contact">تواصل معنا</a>
+          <button type="button" role="menuitem" data-open-globe data-set="nav_globe">الأماكن اللي وصلنالها</button>
         </div>
       </div>
     </nav>
-    <a class="nav-vol hp-nav-vol" href="volunteer.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span class="nv-desk">شارك معانا</span><span class="nv-mob">شارك معانا</span></a>
+    <a class="nav-vol hp-nav-vol" href="volunteer.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span class="nv-desk" data-set="nav_cta">شارك معانا</span><span class="nv-mob" data-set="nav_cta">شارك معانا</span></a>
     <button class="burger" data-menu="open" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -63,25 +63,25 @@
   <div class="scrim"></div>
   <div class="panel">
     <button class="x" data-menu="close" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <a href="./">الرئيسية</a><a href="convoys.html">قوافلنا</a><a href="impact.html">إنجازاتنا</a><a href="committees.html">الفرق واللجان</a><a href="news.html">أخبارنا</a><a href="gallery.html">معرض الصور</a><a href="partners.html">شراكات</a><a href="about.html">عن الفرع</a><a href="donate.html">تواصل معنا</a><button type="button" class="m-globe-link" data-open-globe>الأماكن اللي وصلنالها</button>
-    <a class="btn btn-red vol-pulse" href="volunteer.html">شارك معانا</a>
-    <a class="btn btn-ghost" href="donate.html">تواصل معنا</a>
+    <a href="./" data-set="nav_home">الرئيسية</a><a href="convoys.html" data-set="nav_convoys">قوافلنا</a><a href="impact.html" data-set="nav_impact">إنجازاتنا</a><a href="committees.html" data-set="nav_committees">الفرق واللجان</a><a href="news.html" data-set="nav_news">أخبارنا</a><a href="gallery.html" data-set="nav_gallery">معرض الصور</a><a href="partners.html" data-set="nav_partners">شراكات</a><a href="about.html" data-set="nav_about">عن الفرع</a><a href="donate.html" data-set="nav_contact">تواصل معنا</a><button type="button" class="m-globe-link" data-open-globe data-set="nav_globe">الأماكن اللي وصلنالها</button>
+    <a class="btn btn-red vol-pulse" href="volunteer.html" data-set="nav_cta">شارك معانا</a>
+    <a class="btn btn-ghost" href="donate.html" data-set="nav_contact">تواصل معنا</a>
   </div>
 </div>
 <main id="main"><script>
 (function(){var A={index:'./',about:1,committees:1,convoy:1,convoys:1,doctor:1,donate:1,gallery:1,guide:1,impact:1,news:1,partners:1,volunteer:1},h=location.hash;if(h&&h.indexOf('#/')===0){var p=h.slice(2).split('?')[0].replace(/\.html$/,'')||'index';if(A[p])location.replace(A[p]===1?p+'.html':A[p]);}})();
 </script><section class="p-hero" style="min-height:52vh;display:grid;align-items:center">
   <div class="container" style="text-align:center;display:block">
-    <h1 style="font-size:4rem">404</h1>
-    <p class="lead" style="margin-inline:auto">يبدو أن هذه الصفحة انتقلت مع قافلة إلى مكان آخر.</p>
-    <div style="margin-top:1.4rem"><a class="btn btn-blue" href="./">عودة إلى الرئيسية</a></div>
+    <h1 style="font-size:4rem" data-set="notfound_code">404</h1>
+    <p class="lead" style="margin-inline:auto" data-set="notfound_lead">يبدو أن هذه الصفحة انتقلت مع قافلة إلى مكان آخر.</p>
+    <div style="margin-top:1.4rem"><a class="btn btn-blue" href="./" data-set="notfound_home_btn">عودة إلى الرئيسية</a></div>
   </div>
 </section></main><footer class="site">
   <div class="container f-g">
     <div class="f-brand">
       <span class="mark"><img src="logo-white-160.png?v=1" srcset="logo-white-160.png?v=1 1x, logo-white-320.png?v=1 2x" width="84" height="74" alt="شعار قوافل طبية رسالة – مدينة نصر" loading="lazy" decoding="async"></span>
-      <b>قوافل طبية رسالة – فرع مدينة نصر</b>
-      <p>إيد في إيد ننقذ مريض — منظومة شبابية تطوعية تقدم الرعاية الطبية والتوعية الصحية للمجتمع.</p>
+      <b data-set="footer_brand_name">قوافل طبية رسالة – فرع مدينة نصر</b>
+      <p data-set="footer_brand_desc">إيد في إيد ننقذ مريض — منظومة شبابية تطوعية تقدم الرعاية الطبية والتوعية الصحية للمجتمع.</p>
       <div class="social">
         <a href="https://www.facebook.com/MedicalConvoys.NasrCity" target="_blank" rel="noopener" aria-label="فيسبوك (الصفحة الرسمية)"><svg viewBox="0 0 24 24"><path d="M14 8.5V7a1 1 0 0 1 1-1h1.5V3H14a4 4 0 0 0-4 4v1.5H8V12h2v9h4v-9h2.2l.8-3.5z"/></svg></a>
         <a href="https://www.instagram.com/qwafil_tebyah_m.n/" target="_blank" rel="noopener" aria-label="إنستجرام (الصفحة الرسمية)"><svg viewBox="0 0 24 24"><path d="M12 8.6A3.4 3.4 0 1 0 12 15.4 3.4 3.4 0 0 0 12 8.6Zm0-2A5.4 5.4 0 1 1 12 17.4 5.4 5.4 0 0 1 12 6.6Zm6.9-.3a1.26 1.26 0 1 1-2.52 0 1.26 1.26 0 0 1 2.52 0ZM12 4.2c2.5 0 2.8 0 3.8.06a5.2 5.2 0 0 1 1.8.33 3.1 3.1 0 0 1 1.8 1.8c.22.56.3 1.14.33 1.8.05 1 .06 1.3.06 3.8s0 2.8-.06 3.8a5.2 5.2 0 0 1-.33 1.8 3.1 3.1 0 0 1-1.8 1.8c-.56.22-1.14.3-1.8.33-1 .05-1.3.06-3.8.06s-2.8 0-3.8-.06a5.2 5.2 0 0 1-1.8-.33 3.1 3.1 0 0 1-1.8-1.8 5.2 5.2 0 0 1-.33-1.8c-.05-1-.06-1.3-.06-3.8s0-2.8.06-3.8a5.2 5.2 0 0 1 .33-1.8 3.1 3.1 0 0 1 1.8-1.8c.56-.22 1.14-.3 1.8-.33 1-.05 1.3-.06 3.8-.06M12 2.5c-2.6 0-2.9 0-3.9.06a6.9 6.9 0 0 0-2.3.43 4.9 4.9 0 0 0-2.8 2.8 6.9 6.9 0 0 0-.43 2.3C2.5 9.1 2.5 9.4 2.5 12s0 2.9.06 3.9c.08.84.22 1.6.43 2.3a4.9 4.9 0 0 0 2.8 2.8c.72.2 1.47.35 2.3.43 1 .05 1.3.06 3.9.06s2.9 0 3.9-.06a6.9 6.9 0 0 0 2.3-.43 4.9 4.9 0 0 0 2.8-2.8c.2-.72.35-1.47.43-2.3.05-1 .06-1.3.06-3.9s0-2.9-.06-3.9a6.9 6.9 0 0 0-.43-2.3 4.9 4.9 0 0 0-2.8-2.8 6.9 6.9 0 0 0-2.3-.43C14.9 2.5 14.6 2.5 12 2.5Z"/></svg></a>
@@ -90,54 +90,54 @@
       </div>
     </div>
     <div>
-      <p class="f-title">روابط سريعة</p>
+      <p class="f-title" data-set="footer_col_links">روابط سريعة</p>
       <ul>
-        <li><a href="convoys.html">قوافلنا</a></li>
-        <li><a href="volunteer.html">تطوع معنا</a></li>
-        <li><a href="doctor.html" data-vol-direct>انضم كطبيب</a></li>
-        <li><a href="committees.html">الفرق واللجان</a></li>
-        <li><a href="impact.html">إنجازاتنا</a></li>
-        <li><a href="news.html">أخبارنا</a></li>
-        <li><a href="gallery.html">معرض الصور</a></li>
-        <li><a href="partners.html">شراكات</a></li>
-        <li><a href="about.html">عن الفرع</a></li>
-        <li><a href="donate.html">تواصل معنا</a></li>
+        <li><a href="convoys.html" data-set="nav_convoys">قوافلنا</a></li>
+        <li><a href="volunteer.html" data-set="footer_link_volunteer">تطوع معنا</a></li>
+        <li><a href="doctor.html" data-vol-direct data-set="footer_link_doctor">انضم كطبيب</a></li>
+        <li><a href="committees.html" data-set="nav_committees">الفرق واللجان</a></li>
+        <li><a href="impact.html" data-set="nav_impact">إنجازاتنا</a></li>
+        <li><a href="news.html" data-set="nav_news">أخبارنا</a></li>
+        <li><a href="gallery.html" data-set="nav_gallery">معرض الصور</a></li>
+        <li><a href="partners.html" data-set="nav_partners">شراكات</a></li>
+        <li><a href="about.html" data-set="nav_about">عن الفرع</a></li>
+        <li><a href="donate.html" data-set="nav_contact">تواصل معنا</a></li>
       </ul>
     </div>
     <div>
-      <p class="f-title">مشروعاتنا</p>
+      <p class="f-title" data-set="footer_col_projects">مشروعاتنا</p>
       <ul>
-        <li><a href="news.html">قوافل غيث الطبية</a></li>
-        <li><a href="news.html">مشروع غراس للتوعية</a></li>
-        <li><a href="news.html">مشروع جوار المجتمعي</a></li>
-        <li><a href="impact.html">التقارير السنوية</a></li>
+        <li><a href="news.html" data-set="footer_proj_gaith">قوافل غيث الطبية</a></li>
+        <li><a href="news.html" data-set="footer_proj_gharas">مشروع غراس للتوعية</a></li>
+        <li><a href="news.html" data-set="footer_proj_gewar">مشروع جوار المجتمعي</a></li>
+        <li><a href="impact.html" data-set="footer_proj_reports">التقارير السنوية</a></li>
       </ul>
     </div>
     <div>
-      <p class="f-title">تواصل معنا</p>
+      <p class="f-title" data-set="footer_col_contact">تواصل معنا</p>
       <ul class="f-contact">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><a href="https://maps.app.goo.gl/XCT3jmu8VGDptG2g8" target="_blank" rel="noopener">مقر فرع مدينة نصر (على الخريطة)</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><a href="https://maps.app.goo.gl/XCT3jmu8VGDptG2g8" target="_blank" rel="noopener" data-set="footer_map_link">مقر فرع مدينة نصر (على الخريطة)</a></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><a href="tel:+201050157677" dir="ltr">+20 10 50157677</a></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg><a href="mailto:quawfelmnasr@gmail.com">quawfelmnasr@gmail.com</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg><a href="https://wa.me/201050157677" target="_blank" rel="noopener">تواصل عبر واتساب</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg><a href="https://wa.me/201050157677" target="_blank" rel="noopener" data-set="footer_wa_link">تواصل عبر واتساب</a></li>
       </ul>
     </div>
   </div>
-  <div class="copy">© 2026 قوافل طبية رسالة – فرع مدينة نصر. جميع الحقوق محفوظة.</div>
+  <div class="copy" data-set="footer_copy">© 2026 قوافل طبية رسالة – فرع مدينة نصر. جميع الحقوق محفوظة.</div>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 <div class="lightbox" role="dialog" aria-label="عرض الصورة">
   <button class="lb-x" aria-label="إغلاق">✕</button>
   <div class="lb-in">
     <div class="ph"></div>
-    <div class="lb-cap"><span></span><b>محتوى تجريبي</b></div>
+    <div class="lb-cap"><span></span><b data-set="lightbox_demo_label">محتوى تجريبي</b></div>
   </div>
 </div>
-<div class="fabx"><a class="fx-b" href="donate.html" aria-label="تواصل معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span>تواصل</span></a><a class="fx-r" href="volunteer.html" aria-label="شارك معانا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span>شارك معانا</span></a></div>
-<script src="main.js?v=52" defer></script>
+<div class="fabx"><a class="fx-b" href="donate.html" aria-label="تواصل معنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span data-set="fab_contact">تواصل</span></a><a class="fx-r" href="volunteer.html" aria-label="شارك معانا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span data-set="fab_volunteer">شارك معانا</span></a></div>
+<script src="main.js?v=53" defer></script>
 <script src="places.js?v=1" defer></script>
 <script src="globe.js?v=11" defer></script>
 <script src="sheet-convoys.js?v=51" defer></script>
-<script src="sheet-settings.js?v=6" defer></script>
+<script src="sheet-settings.js?v=7" defer></script>
 </body>
 </html>

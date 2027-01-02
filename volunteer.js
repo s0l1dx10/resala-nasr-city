@@ -337,6 +337,7 @@
         if (timer) clearTimeout(timer);
         btn.disabled = false;
         btn.textContent = 'أرسل الطلب';
+        if (typeof window.RNC_APPLY_TEXTS === 'function') window.RNC_APPLY_TEXTS(form);
       });
   });
 
